@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="SFA - Painel da Clínica. Gerencie pacientes, filas de atendimento e consultas em tempo real.">
+    <meta name="theme-color" content="#6C63FF">
+    <title>SFA - Painel da Clínica</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-shell" id="clinic-shell">
+
+        <!-- TOP NAV -->
+        <nav class="top-nav" id="top-nav">
+            <div class="nav-brand">
+                <div class="brand-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                </div>
+                <span class="brand-name">SFA</span>
+            </div>
+            <div class="nav-tabs" id="nav-tabs">
+                <a href="#" class="nav-tab active" id="tab-painel">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    Painel
+                </a>
+                <a href="../tela_pacientes/pacientes.html" class="nav-tab" id="tab-pacientes">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    Pacientes
+                </a>
+            </div>
+            <button class="nav-settings-btn" id="settings-btn" aria-label="Configurações">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </button>
+        </nav>
+
+        <!-- ====== TAB: PAINEL (DASHBOARD) ====== -->
+        <main class="tab-content active" id="content-painel">
+
+            <!-- Greeting -->
+            <section class="greeting" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px;">
+                <div>
+                    <p class="greeting-label" id="greeting-text">Boa tarde 👋</p>
+                    <h1 class="greeting-title">Painel da <span class="text-gradient">Clínica</span></h1>
+                </div>
+                <div style="text-align: right;">
+                    <p class="greeting-label" id="greeting-time" style="font-size: 1.5rem; font-weight: 700; color: var(--text-main); margin-bottom: 2px;">--:--</p>
+                    <p class="greeting-label" id="greeting-date" style="font-size: 0.9rem;">--/--/---- </p>
+                </div>
+            </section>
+
+            <!-- Stats Cards -->
+            <section class="stats-grid">
+                <div class="stat-card" id="stat-queue">
+                    <div class="stat-icon-wrap blue">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="stat-na-fila">18</span>
+                        <span class="stat-label">Na fila</span>
+                    </div>
+                </div>
+                <div class="stat-card" id="stat-attended">
+                    <div class="stat-icon-wrap green">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="stat-atendidos">11</span>
+                        <span class="stat-label">Atendidos</span>
+                    </div>
+                </div>
+                <div class="stat-card" id="stat-waiting">
+                    <div class="stat-icon-wrap amber">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="stat-espera">~10<small>min</small></span>
+                        <span class="stat-label">Tempo médio</span>
+                    </div>
+                </div>
+                <div class="stat-card featured" id="stat-total">
+                    <div class="stat-icon-wrap purple">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="stat-total-num">29</span>
+                        <span class="stat-label">Total de atendimentos hoje</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Próximo Paciente -->
+            <section class="next-patient-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <span class="live-dot"></span>
+                        Próximo na fila
+                    </h2>
+                </div>
+                <div class="next-patient-card" id="next-patient-card">
+                    <div class="np-avatar">
+                        <span id="np-initials">MC</span>
+                    </div>
+                    <div class="np-info">
+                        <span class="np-name" id="np-name">Maria Clara Silva</span>
+                        <span class="np-detail">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                            <span id="np-specialty">Cardiologista</span>
+                        </span>
+                        <span class="np-detail">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            <span id="np-time">18:00</span> &bull; Sala <span id="np-room">09</span>
+                        </span>
+                    </div>
+                    <div class="np-position">
+                        <span class="np-pos-number" id="np-pos">1º</span>
+                    </div>
+                </div>
+                <button class="btn-call-next" id="btn-call-next">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    Chamar paciente
+                </button>
+            </section>
+
+            <!-- Fila atual -->
+            <section class="queue-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                        Fila de atendimento
+                    </h2>
+                    <span class="queue-count-badge" id="queue-badge">7 aguardando</span>
+                </div>
+
+                <div class="queue-list" id="queue-list">
+                    <!-- Rendered by JS -->
+                </div>
+            </section>
+
+            <div class="bottom-spacer"></div>
+        </main>
+
+
+
+
+    </div>
+
+
+
+    <!-- ====== MODAL: Detalhes Paciente ====== -->
+    <div class="modal-overlay" id="modal-detail-overlay">
+        <div class="modal modal-detail" id="modal-detail">
+            <div class="modal-header">
+                <h2 class="modal-title">Detalhes do Paciente</h2>
+                <button class="modal-close" id="modal-detail-close" aria-label="Fechar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="detail-body" id="detail-body">
+                <!-- Rendered by JS -->
+            </div>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="SFA - Sistema de Fila de Atendimento. Acompanhe sua consulta e posição na fila em tempo real.">
+    <meta name="theme-color" content="#6C63FF">
+    <title>SFA - Fila de Atendimento</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ====== APP PRINCIPAL ====== -->
+    <div class="app-shell" id="main-shell">
+
+        <!-- TOP NAV -->
+        <nav class="top-nav" id="top-nav">
+            <button class="profile-btn" id="profile-btn" aria-label="Perfil do paciente">
+                <span class="profile-btn-avatar" id="nav-avatar">M</span>
+            </button>
+            <div class="nav-tabs" id="nav-tabs">
+                <a href="../tela_clinica/clinica.html" class="nav-tab" id="tab-clinica">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    Clínica
+                </a>
+                <a href="#" class="nav-tab active" id="tab-consultas">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    Consultas
+                </a>
+            </div>
+        </nav>
+
+        <!-- PAINEL DE PERFIL (desliza) -->
+        <div class="profile-panel-overlay hidden" id="profile-overlay"></div>
+        <aside class="profile-panel hidden" id="profile-panel">
+            <div class="profile-panel-header">
+                <div class="profile-panel-avatar" id="panel-avatar">M</div>
+                <div class="profile-panel-info">
+                    <span class="profile-panel-name" id="panel-name">Paciente</span>
+                    <span class="profile-panel-email" id="panel-email">email@email.com</span>
+                </div>
+                <button class="profile-panel-close" id="profile-panel-close" aria-label="Fechar perfil">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="profile-panel-body">
+                <div class="profile-info-row">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <span id="panel-phone">—</span>
+                </div>
+                <div class="profile-info-row">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <span id="panel-convenio">—</span>
+                </div>
+                <div class="profile-info-row">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <span id="panel-cpf">—</span>
+                </div>
+            </div>
+            <button class="btn-logout" id="btn-logout">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                Sair da Conta
+            </button>
+        </aside>
+
+        <!-- BANNER DE NOTIFICAÇÃO (oculto por padrão) -->
+        <div class="notif-banner hidden" id="notif-banner">
+            <div class="notif-banner-icon">📣</div>
+            <div class="notif-banner-text">
+                <strong id="notif-title">Sua vez chegou!</strong>
+                <span id="notif-subtitle">Dirija-se à sala de atendimento.</span>
+            </div>
+            <button class="notif-close" id="notif-close">✕</button>
+        </div>
+
+        <!-- TELA CONSULTAS -->
+        <main class="tab-content active" id="content-consultas">
+
+            <section class="greeting">
+                <p class="greeting-label" id="greeting-label">Olá, paciente 👋</p>
+                <h1 class="greeting-title" id="greeting-title">Sua consulta de hoje</h1>
+            </section>
+
+            <!-- Card: Consulta Ativa -->
+            <section class="appointment-card" id="appointment-card">
+                <div class="appointment-card-header">
+                    <div class="appointment-badge" id="appt-badge">
+                        <span class="badge-dot"></span>
+                        Agendada
+                    </div>
+                    <span class="appointment-date" id="appt-date">Hoje</span>
+                </div>
+                <div class="appointment-card-body">
+                    <div class="appointment-row">
+                        <div class="appointment-icon icon-specialty">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                        </div>
+                        <div class="appointment-info">
+                            <span class="appointment-label">Especialidade</span>
+                            <span class="appointment-value appointment-specialty" id="appt-specialty">—</span>
+                        </div>
+                    </div>
+                    <div class="appointment-row">
+                        <div class="appointment-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </div>
+                        <div class="appointment-info">
+                            <span class="appointment-label">Local</span>
+                            <span class="appointment-value" id="appt-location">Avenida Luis Tarquínio</span>
+                        </div>
+                    </div>
+                    <div class="appointment-row">
+                        <div class="appointment-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 3v6"/><path d="M15 3v6"/></svg>
+                        </div>
+                        <div class="appointment-info">
+                            <span class="appointment-label">Sala</span>
+                            <span class="appointment-value" id="appt-room">—</span>
+                        </div>
+                    </div>
+                    <div class="appointment-row">
+                        <div class="appointment-icon icon-time">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </div>
+                        <div class="appointment-info">
+                            <span class="appointment-label">Horário</span>
+                            <span class="appointment-value appointment-time" id="appt-time">—</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Botão Avisar Chegada -->
+                <div class="appt-card-footer" id="appt-footer">
+                    <button class="btn-chegada" id="btn-chegada">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Avisar que Cheguei
+                    </button>
+                </div>
+            </section>
+
+            <!-- Métricas em Tempo Real -->
+            <section class="metrics-section">
+                <h2 class="section-title">
+                    <span class="live-dot"></span>
+                    Fila em tempo real
+                </h2>
+                <div class="metrics-grid">
+                    <div class="metric-card" id="metric-time">
+                        <div class="metric-icon-wrap green">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </div>
+                        <span class="metric-number" id="wait-time">—</span>
+                        <span class="metric-label">Espera</span>
+                    </div>
+                    <div class="metric-card featured" id="metric-position">
+                        <div class="metric-icon-wrap purple">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </div>
+                        <span class="metric-number" id="position-number">—</span>
+                        <span class="metric-label">Sua posição</span>
+                    </div>
+                    <div class="metric-card" id="metric-queue" style="grid-column:1/-1;">
+                        <div class="metric-icon-wrap blue">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <span class="metric-number" id="queue-count">—</span>
+                        <span class="metric-label">Pacientes aguardando</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Barra de Progresso -->
+            <section class="progress-section" id="progress-section">
+                <div class="progress-header">
+                    <span class="progress-title">Progresso do atendimento</span>
+                    <span class="progress-percent" id="progress-percent">0%</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <p class="progress-detail" id="progress-detail">Carregando...</p>
+            </section>
+
+            <!-- Histórico de Consultas -->
+            <section class="history-section">
+                <h2 class="section-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    Histórico de consultas
+                </h2>
+                <div class="history-list" id="history-list">
+                    <div class="history-card">
+                        <div class="history-date-badge">
+                            <span class="history-day">15</span>
+                            <span class="history-month">Abr</span>
+                        </div>
+                        <div class="history-details">
+                            <span class="history-specialty">Cardiologista</span>
+                            <span class="history-doctor">Dr. Ricardo Menezes</span>
+                            <span class="history-location">Clínica Oswald Texeira - Sala 03</span>
+                        </div>
+                        <div class="history-status done">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                    </div>
+                    <div class="history-card">
+                        <div class="history-date-badge">
+                            <span class="history-day">02</span>
+                            <span class="history-month">Abr</span>
+                        </div>
+                        <div class="history-details">
+                            <span class="history-specialty">Dermatologista</span>
+                            <span class="history-doctor">Dra. Camila Santos</span>
+                            <span class="history-location">Clínica Oswald Texeira - Sala 12</span>
+                        </div>
+                        <div class="history-status done">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                    </div>
+                    <div class="history-card">
+                        <div class="history-date-badge">
+                            <span class="history-day">18</span>
+                            <span class="history-month">Mar</span>
+                        </div>
+                        <div class="history-details">
+                            <span class="history-specialty">Clínico Geral</span>
+                            <span class="history-doctor">Dr. Fernando Almeida</span>
+                            <span class="history-location">Clínica Oswald Texeira - Sala 01</span>
+                        </div>
+                        <div class="history-status done">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
